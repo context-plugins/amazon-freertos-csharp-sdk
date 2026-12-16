@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -57,6 +57,38 @@ catch (ApiException<CreateOtaUpdateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OtaUpdates.CreateOtaUpdateAsResult(new CreateOtaUpdateOperationRequest
+{
+    Body = new CreateOtaUpdateRequest
+    {
+        OtaUpdateId = "some example string",
+        Targets = ["some example string"],
+        Files = [new Dictionary<string, JsonElement>()],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type OtaUpdate
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -75,6 +107,8 @@ catch (ApiException<CreateOtaUpdateError> ex)
 **OnSuccess**: <code>[OtaUpdate](src/AmazonFreertos/Models/OtaUpdate.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonFreertos/Core/Exceptions/ApiException.cs)&lt;[CreateOtaUpdateError](src/AmazonFreertos/Errors/CreateOtaUpdateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;OtaUpdate, CreateOtaUpdateError&gt;&gt; CreateOtaUpdateAsResult(CreateOtaUpdateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -122,6 +156,29 @@ catch (ApiException<DeleteOtaUpdateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OtaUpdates.DeleteOtaUpdateAsResult(new DeleteOtaUpdateRequest
+{
+    OtaUpdateId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -140,6 +197,8 @@ catch (ApiException<DeleteOtaUpdateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFreertos/Core/Exceptions/ApiException.cs)&lt;[DeleteOtaUpdateError](src/AmazonFreertos/Errors/DeleteOtaUpdateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteOtaUpdateError&gt;&gt; DeleteOtaUpdateAsResult(DeleteOtaUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -191,6 +250,33 @@ catch (ApiException<GetOtaUpdateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OtaUpdates.GetOtaUpdateAsResult(new GetOtaUpdateRequest
+{
+    OtaUpdateId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type OtaUpdateInfo
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -209,6 +295,8 @@ catch (ApiException<GetOtaUpdateError> ex)
 **OnSuccess**: <code>[OtaUpdateInfo](src/AmazonFreertos/Models/OtaUpdateInfo.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonFreertos/Core/Exceptions/ApiException.cs)&lt;[GetOtaUpdateError](src/AmazonFreertos/Errors/GetOtaUpdateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;OtaUpdateInfo, GetOtaUpdateError&gt;&gt; GetOtaUpdateAsResult(GetOtaUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -257,6 +345,30 @@ catch (ApiException<ListOtaUpdatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OtaUpdates.ListOtaUpdatesAsResult(new ListOtaUpdatesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type OtaUpdatesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -275,6 +387,8 @@ catch (ApiException<ListOtaUpdatesError> ex)
 **OnSuccess**: <code>[OtaUpdatesResponse](src/AmazonFreertos/Models/OtaUpdatesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonFreertos/Core/Exceptions/ApiException.cs)&lt;[ListOtaUpdatesError](src/AmazonFreertos/Errors/ListOtaUpdatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;OtaUpdatesResponse, ListOtaUpdatesError&gt;&gt; ListOtaUpdatesAsResult(ListOtaUpdatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -335,6 +449,38 @@ catch (ApiException<CreateSoftwareConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SoftwareConfigurations.CreateSoftwareConfigurationAsResult(
+    new CreateSoftwareConfigurationOperationRequest
+    {
+        Body = new CreateSoftwareConfigurationRequest
+        {
+            Name = "some example string",
+            HardwarePlatform = "some example string",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SoftwareConfiguration
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -353,6 +499,8 @@ catch (ApiException<CreateSoftwareConfigurationError> ex)
 **OnSuccess**: <code>[SoftwareConfiguration](src/AmazonFreertos/Models/SoftwareConfiguration.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonFreertos/Core/Exceptions/ApiException.cs)&lt;[CreateSoftwareConfigurationError](src/AmazonFreertos/Errors/CreateSoftwareConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SoftwareConfiguration, CreateSoftwareConfigurationError&gt;&gt; CreateSoftwareConfigurationAsResult(CreateSoftwareConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -403,6 +551,27 @@ catch (ApiException<DeleteSoftwareConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SoftwareConfigurations.DeleteSoftwareConfigurationAsResult(
+    new DeleteSoftwareConfigurationRequest { ConfigId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -421,6 +590,8 @@ catch (ApiException<DeleteSoftwareConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFreertos/Core/Exceptions/ApiException.cs)&lt;[DeleteSoftwareConfigurationError](src/AmazonFreertos/Errors/DeleteSoftwareConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteSoftwareConfigurationError&gt;&gt; DeleteSoftwareConfigurationAsResult(DeleteSoftwareConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -470,6 +641,31 @@ catch (ApiException<DescribeSoftwareConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SoftwareConfigurations.DescribeSoftwareConfigurationAsResult(
+    new DescribeSoftwareConfigurationRequest { ConfigId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SoftwareConfiguration
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -488,6 +684,8 @@ catch (ApiException<DescribeSoftwareConfigurationError> ex)
 **OnSuccess**: <code>[SoftwareConfiguration](src/AmazonFreertos/Models/SoftwareConfiguration.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonFreertos/Core/Exceptions/ApiException.cs)&lt;[DescribeSoftwareConfigurationError](src/AmazonFreertos/Errors/DescribeSoftwareConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SoftwareConfiguration, DescribeSoftwareConfigurationError&gt;&gt; DescribeSoftwareConfigurationAsResult(DescribeSoftwareConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -537,6 +735,31 @@ catch (ApiException<ListSoftwareConfigurationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SoftwareConfigurations.ListSoftwareConfigurationsAsResult(
+    new ListSoftwareConfigurationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SoftwareConfigurationRecordsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -555,6 +778,8 @@ catch (ApiException<ListSoftwareConfigurationsError> ex)
 **OnSuccess**: <code>[SoftwareConfigurationRecordsResponse](src/AmazonFreertos/Models/SoftwareConfigurationRecordsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonFreertos/Core/Exceptions/ApiException.cs)&lt;[ListSoftwareConfigurationsError](src/AmazonFreertos/Errors/ListSoftwareConfigurationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SoftwareConfigurationRecordsResponse, ListSoftwareConfigurationsError&gt;&gt; ListSoftwareConfigurationsAsResult(ListSoftwareConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -608,6 +833,35 @@ catch (ApiException<UpdateSoftwareConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SoftwareConfigurations.UpdateSoftwareConfigurationAsResult(
+    new UpdateSoftwareConfigurationOperationRequest
+    {
+        ConfigId = "some example string",
+        Body = new UpdateSoftwareConfigurationRequest(),
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SoftwareConfiguration
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -626,6 +880,8 @@ catch (ApiException<UpdateSoftwareConfigurationError> ex)
 **OnSuccess**: <code>[SoftwareConfiguration](src/AmazonFreertos/Models/SoftwareConfiguration.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonFreertos/Core/Exceptions/ApiException.cs)&lt;[UpdateSoftwareConfigurationError](src/AmazonFreertos/Errors/UpdateSoftwareConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SoftwareConfiguration, UpdateSoftwareConfigurationError&gt;&gt; UpdateSoftwareConfigurationAsResult(UpdateSoftwareConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -681,6 +937,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TagsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -699,6 +982,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[TagsResponse](src/AmazonFreertos/Models/TagsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonFreertos/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonFreertos/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TagsResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -750,6 +1035,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest
+{
+    ResourceArn = "some example string",
+    Body = new TagsRequest { Tags = new Dictionary<string, string> { ["key"] = "some example string" } },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -768,6 +1077,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFreertos/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonFreertos/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

@@ -12,6 +12,7 @@ Accessor: `client.OtaUpdates` · Source: `src/AmazonFreertos/Api/OtaUpdates.cs` 
 - **Signature**: `CreateOtaUpdate(CreateOtaUpdateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `OtaUpdate`
+- **Result**: `Task<ApiResult<OtaUpdate, CreateOtaUpdateError>> CreateOtaUpdateAsResult(CreateOtaUpdateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateOtaUpdateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.OtaUpdates` · Source: `src/AmazonFreertos/Api/OtaUpdates.cs` 
   - required: `OtaUpdateId`
 - **Query params (wire ← C#)**: `deleteStream` ← `DeleteStream`, `forceDeleteAWSJob` ← `ForceDeleteAwsJob`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteOtaUpdateError>> DeleteOtaUpdateAsResult(DeleteOtaUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteOtaUpdateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.OtaUpdates` · Source: `src/AmazonFreertos/Api/OtaUpdates.cs` 
 - **Signature**: `GetOtaUpdate(GetOtaUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `OtaUpdateId`
 - **Returns**: `OtaUpdateInfo`
+- **Result**: `Task<ApiResult<OtaUpdateInfo, GetOtaUpdateError>> GetOtaUpdateAsResult(GetOtaUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetOtaUpdateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.OtaUpdates` · Source: `src/AmazonFreertos/Api/OtaUpdates.cs` 
 - **Signature**: `ListOtaUpdates(ListOtaUpdatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`, `otaUpdateStatus` ← `OtaUpdateStatus`
 - **Returns**: `OtaUpdatesResponse`
+- **Result**: `Task<ApiResult<OtaUpdatesResponse, ListOtaUpdatesError>> ListOtaUpdatesAsResult(ListOtaUpdatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListOtaUpdatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

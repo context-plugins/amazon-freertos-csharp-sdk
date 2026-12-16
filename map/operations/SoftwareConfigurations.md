@@ -12,6 +12,7 @@ Accessor: `client.SoftwareConfigurations` · Source: `src/AmazonFreertos/Api/Sof
 - **Signature**: `CreateSoftwareConfiguration(CreateSoftwareConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `SoftwareConfiguration`
+- **Result**: `Task<ApiResult<SoftwareConfiguration, CreateSoftwareConfigurationError>> CreateSoftwareConfigurationAsResult(CreateSoftwareConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSoftwareConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.SoftwareConfigurations` · Source: `src/AmazonFreertos/Api/Sof
 - **Signature**: `DeleteSoftwareConfiguration(DeleteSoftwareConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ConfigId`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteSoftwareConfigurationError>> DeleteSoftwareConfigurationAsResult(DeleteSoftwareConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteSoftwareConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -44,6 +46,7 @@ Accessor: `client.SoftwareConfigurations` · Source: `src/AmazonFreertos/Api/Sof
 - **Signature**: `DescribeSoftwareConfiguration(DescribeSoftwareConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ConfigId`
 - **Returns**: `SoftwareConfiguration`
+- **Result**: `Task<ApiResult<SoftwareConfiguration, DescribeSoftwareConfigurationError>> DescribeSoftwareConfigurationAsResult(DescribeSoftwareConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeSoftwareConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -60,6 +63,7 @@ Accessor: `client.SoftwareConfigurations` · Source: `src/AmazonFreertos/Api/Sof
 - **Signature**: `ListSoftwareConfigurations(ListSoftwareConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `SoftwareConfigurationRecordsResponse`
+- **Result**: `Task<ApiResult<SoftwareConfigurationRecordsResponse, ListSoftwareConfigurationsError>> ListSoftwareConfigurationsAsResult(ListSoftwareConfigurationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSoftwareConfigurationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -76,6 +80,7 @@ Accessor: `client.SoftwareConfigurations` · Source: `src/AmazonFreertos/Api/Sof
 - **Signature**: `UpdateSoftwareConfiguration(UpdateSoftwareConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ConfigId`, `Body`
 - **Returns**: `SoftwareConfiguration`
+- **Result**: `Task<ApiResult<SoftwareConfiguration, UpdateSoftwareConfigurationError>> UpdateSoftwareConfigurationAsResult(UpdateSoftwareConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateSoftwareConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

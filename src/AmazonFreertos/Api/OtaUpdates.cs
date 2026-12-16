@@ -57,6 +57,32 @@ public sealed class OtaUpdates
             cancellationToken);
 
     /// <summary>
+    /// Create OTA Update
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="OtaUpdate"/> of <see cref="CreateOtaUpdateError"/> instance.</returns>
+    /// <remarks>
+    /// Creates an AWS IoT OTA update on a target group of devices.
+    /// </remarks>
+    public Task<ApiResult<OtaUpdate, CreateOtaUpdateError>> CreateOtaUpdateAsResult(CreateOtaUpdateOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/otaUpdates"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<OtaUpdate>(),
+            CreateOtaUpdateError.Response,
+            _auth.AwsSigV4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete OTA Update
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -71,6 +97,35 @@ public sealed class OtaUpdates
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/otaUpdates/{otaUpdateId}"),
+            [new TemplateParam("otaUpdateId", request.OtaUpdateId)],
+            [
+                new Param("deleteStream", request.DeleteStream),
+                new Param("forceDeleteAWSJob", request.ForceDeleteAwsJob),
+            ],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteOtaUpdateError.Response,
+            _auth.AwsSigV4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete OTA Update
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteOtaUpdateError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes an OTA update.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteOtaUpdateError>> DeleteOtaUpdateAsResult(DeleteOtaUpdateRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/otaUpdates/{otaUpdateId}"),
             [new TemplateParam("otaUpdateId", request.OtaUpdateId)],
             [
@@ -114,6 +169,32 @@ public sealed class OtaUpdates
             cancellationToken);
 
     /// <summary>
+    /// Get OTA Update
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="OtaUpdateInfo"/> of <see cref="GetOtaUpdateError"/> instance.</returns>
+    /// <remarks>
+    /// Gets an OTA update.
+    /// </remarks>
+    public Task<ApiResult<OtaUpdateInfo, GetOtaUpdateError>> GetOtaUpdateAsResult(GetOtaUpdateRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/otaUpdates/{otaUpdateId}"),
+            [new TemplateParam("otaUpdateId", request.OtaUpdateId)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<OtaUpdateInfo>(),
+            GetOtaUpdateError.Response,
+            _auth.AwsSigV4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List OTA Updates
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -128,6 +209,36 @@ public sealed class OtaUpdates
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/otaUpdates"),
+            [],
+            [
+                new Param("maxResults", request.MaxResults),
+                new Param("nextToken", request.NextToken),
+                new Param("otaUpdateStatus", request.OtaUpdateStatus),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<OtaUpdatesResponse>(),
+            ListOtaUpdatesError.Response,
+            _auth.AwsSigV4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List OTA Updates
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="OtaUpdatesResponse"/> of <see cref="ListOtaUpdatesError"/> instance.</returns>
+    /// <remarks>
+    /// Lists OTA updates.
+    /// </remarks>
+    public Task<ApiResult<OtaUpdatesResponse, ListOtaUpdatesError>> ListOtaUpdatesAsResult(ListOtaUpdatesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/otaUpdates"),
             [],
             [
